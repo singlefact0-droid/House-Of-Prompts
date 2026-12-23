@@ -88,8 +88,6 @@
     <input name="found" required minlength="2" maxlength="100" placeholder="e.g. Reddit, YouTube, a friend (who?)">
     <label>What kind of SMP are you looking for?</label>
     <textarea name="kind" required minlength="10" maxlength="300" placeholder="Tell us what you want from an SMP"></textarea>
-    <label>How many hours will you play per week (roughly)?</label>
-    <input name="hours" required type="number" min="0" max="168" placeholder="e.g. 10">
     <div class="xp"><i id="xpfill"></i></div>
     <button id="btn" type="submit">⛏ SUBMIT</button>
     <div id="msg"></div>
@@ -107,7 +105,7 @@ form.addEventListener('submit', async (e) => {
   btn.disabled = true; msg.className=''; msg.textContent = '⛏ Mining your application…';
   const data = Object.fromEntries(new FormData(form).entries());
   try {
-    const r = await fetch('https://412f96a7cc7e98.app.lhr.life/apply-submit', {method:'POST',
+    const r = await fetch('https://38d990a5447d05.app.lhr.life/apply-submit', {method:'POST',
       headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
     const j = await r.json().catch(() => ({}));
     if (r.ok) { msg.className='ok'; msg.textContent = '✅ ' + (j.message || 'Application received!');
