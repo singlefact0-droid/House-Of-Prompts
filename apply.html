@@ -100,6 +100,8 @@ const fields = [...form.querySelectorAll('input,select,textarea')];
 function progress(){ const done = fields.filter(f => f.value.trim()).length;
   xp.style.width = Math.round(done / fields.length * 100) + '%'; }
 fields.forEach(f => f.addEventListener('input', progress));
+const pre = new URLSearchParams(location.search).get('discord');
+if (pre) { form.elements.discord.value = pre.slice(0, 40); progress(); }
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   btn.disabled = true; msg.className=''; msg.textContent = '⛏ Mining your application…';
