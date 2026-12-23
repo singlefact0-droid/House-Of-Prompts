@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALENOR — Apply to join</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Rubik, system-ui, sans-serif; color:#f2efe4; margin:0; min-height:100vh;
+    padding:28px 16px 48px; overflow-x:hidden;
+    background:
+      linear-gradient(rgba(10,16,10,.72), rgba(10,16,10,.88)),
+      repeating-conic-gradient(#3d2b1a 0% 25%, #342416 0% 50%) 0 0/48px 48px;
+  }
+  /* floating pixel blocks */
+  .block { position:fixed; width:34px; height:34px; image-rendering:pixelated; opacity:.85;
+    box-shadow: inset -6px -6px 0 rgba(0,0,0,.28), inset 6px 6px 0 rgba(255,255,255,.14);
+    animation: float 7s ease-in-out infinite; z-index:0; pointer-events:none; }
+  .grass { background:linear-gradient(#57a83c 0 30%, #6b4a2b 30% 100%); }
+  .diamond { background:repeating-conic-gradient(#5ff2e0 0% 25%, #2bb7a6 0% 50%) 0 0/12px 12px; }
+  .gold { background:repeating-conic-gradient(#ffd94d 0% 25%, #d9a91f 0% 50%) 0 0/12px 12px; }
+  .tnt { background:repeating-linear-gradient(#c62f24 0 10px, #f2efe4 10px 18px, #c62f24 18px 34px); }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-22px) rotate(4deg)} }
+  main { position:relative; z-index:1; max-width:580px; margin:0 auto;
+    background:rgba(22,28,20,.94); border:4px solid #0c0f0a; outline:3px solid #57a83c;
+    box-shadow:0 18px 50px rgba(0,0,0,.6); padding:30px 28px 26px;
+    animation: rise .7s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes rise { from{opacity:0; transform:translateY(34px) scale(.97)} to{opacity:1; transform:none} }
+  h1 { font-family:"Press Start 2P", monospace; font-size:30px; margin:0; text-align:center;
+    color:#7ee85a; text-shadow:3px 3px 0 #1d3d12, 6px 6px 0 rgba(0,0,0,.45); letter-spacing:2px;
+    animation: glow 2.6s ease-in-out infinite; }
+  @keyframes glow { 0%,100%{text-shadow:3px 3px 0 #1d3d12,0 0 6px rgba(126,232,90,.25)}
+    50%{text-shadow:3px 3px 0 #1d3d12,0 0 22px rgba(126,232,90,.75)} }
+  p.sub { text-align:center; color:#c9d6b8; margin:14px 0 8px; }
+  .hearts { text-align:center; font-size:19px; letter-spacing:5px; animation:beat 1.6s ease-in-out infinite; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 12%{transform:scale(1.14)} 24%{transform:scale(1)} }
+  label { display:block; font-weight:800; margin:17px 0 6px; color:#e8f3d8; }
+  input, select, textarea { width:100%; padding:12px; font-size:16px; font-family:inherit;
+    color:#fff; background:#10160e; border:3px solid #39422f; border-radius:0;
+    box-shadow: inset 3px 3px 0 rgba(0,0,0,.55); transition:border-color .15s, box-shadow .15s, transform .15s; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:#7ee85a;
+    box-shadow: inset 3px 3px 0 rgba(0,0,0,.55), 0 0 0 3px rgba(126,232,90,.3); transform:translateY(-1px); }
+  textarea { min-height:78px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px){ .row{grid-template-columns:1fr} h1{font-size:23px} }
+  button { margin-top:26px; width:100%; padding:16px; cursor:pointer; border:3px solid #0c0f0a;
+    font-family:"Press Start 2P", monospace; font-size:15px; color:#fff;
+    background:linear-gradient(#6fce4a, #3f8f27); box-shadow:0 6px 0 #245416, 0 10px 18px rgba(0,0,0,.45);
+    transition:transform .08s, box-shadow .08s, filter .15s; }
+  button:hover { filter:brightness(1.1); }
+  button:active { transform:translateY(5px); box-shadow:0 1px 0 #245416; }
+  button:disabled { opacity:.55; cursor:wait; }
+  #msg { margin-top:16px; white-space:pre-wrap; font-weight:600; text-align:center; }
+  .err { color:#ff9c9c; } .ok { color:#8fe3ae; }
+  .xp { height:10px; margin-top:22px; background:#10160e; border:2px solid #39422f; overflow:hidden; }
+  .xp i { display:block; height:100%; width:0; background:repeating-linear-gradient(90deg,#7ee85a 0 14px,#57a83c 14px 28px);
+    transition:width .5s ease; }
+</style>
+</head>
+<body>
+<div class="block grass" style="left:6%;top:12%"></div>
+<div class="block diamond" style="right:8%;top:18%;animation-delay:-2s"></div>
+<div class="block gold" style="left:11%;bottom:14%;animation-delay:-4s"></div>
+<div class="block tnt" style="right:6%;bottom:22%;animation-delay:-1s"></div>
+<main>
+  <h1>VALENOR</h1>
+  <p class="sub">Whitelist application — admins review every application.<br>Serious players only.</p>
+  <div class="hearts">❤️❤️❤️❤️❤️</div>
+  <form id="f">
+    <label>Discord username</label>
+    <input name="discord" required maxlength="40" placeholder="Exactly as in Discord">
+    <div class="row">
+      <div><label>In-game name</label>
+      <input name="ign" required minlength="3" maxlength="16" placeholder="Exactly as in Minecraft"></div>
+      <div><label>Age</label>
+      <input name="age" required type="number" min="5" max="100" placeholder="Your age"></div>
+    </div>
+    <div class="row">
+      <div><label>Java or Bedrock?</label>
+      <select name="edition" required><option value="">Choose…</option><option>Java</option><option>Bedrock</option></select></div>
+      <div><label>Builder or PvPer?</label>
+      <select name="role" required><option value="">Choose…</option><option>Builder</option><option>PvPer</option></select></div>
+    </div>
+    <label>Where did you find us?</label>
+    <input name="found" required minlength="2" maxlength="100" placeholder="e.g. Reddit, YouTube, a friend (who?)">
+    <label>What kind of SMP are you looking for?</label>
+    <textarea name="kind" required minlength="10" maxlength="300" placeholder="Tell us what you want from an SMP"></textarea>
+    <label>How many hours will you play per week (roughly)?</label>
+    <input name="hours" required type="number" min="0" max="168" placeholder="e.g. 10">
+    <div class="xp"><i id="xpfill"></i></div>
+    <button id="btn" type="submit">⛏ SUBMIT</button>
+    <div id="msg"></div>
+  </form>
+</main>
+<script>
+const form = document.getElementById('f'), msg = document.getElementById('msg'),
+      btn = document.getElementById('btn'), xp = document.getElementById('xpfill');
+const fields = [...form.querySelectorAll('input,select,textarea')];
+function progress(){ const done = fields.filter(f => f.value.trim()).length;
+  xp.style.width = Math.round(done / fields.length * 100) + '%'; }
+fields.forEach(f => f.addEventListener('input', progress));
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  btn.disabled = true; msg.className=''; msg.textContent = '⛏ Mining your application…';
+  const data = Object.fromEntries(new FormData(form).entries());
+  try {
+    const r = await fetch('https://412f96a7cc7e98.app.lhr.life/apply-submit', {method:'POST',
+      headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) { msg.className='ok'; msg.textContent = '✅ ' + (j.message || 'Application received!');
+      form.reset(); progress(); }
+    else { msg.className='err'; msg.textContent = '❌ ' + (j.message || 'Something went wrong — please try again.'); }
+  } catch (_) {
+    msg.className='err'; msg.textContent = '❌ Could not reach the server — please try again in a minute.';
+  }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
